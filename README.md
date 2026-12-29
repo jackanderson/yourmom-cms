@@ -26,27 +26,6 @@ Directories prefixed with `_` become sections. `_thoughts` is the default sectio
 
 Theme/template files are `index.php`, `site.css`, `site.js`, and `img/`. The original theme and portrait are retained; replace them for a different site. `mime.types` supports content downloads. Required bundled frontend libraries are under `3rdparty/`.
 
-## Extraction changes and limits
-
-- Removed the unrelated `/tinyc` reverse proxy and its hardcoded backend.
-- Replaced `create_function()` with a closure and normalized Windows-generated URLs.
-- Added a portable development router, sample configuration/content, and Git exclusions.
-- Excluded the original credentials, personal posts/media, logs, deployment webhooks, unrelated projects, and unused getID3 library.
-- Preserved the legacy Flash players for source completeness. Flash playback does not work in modern browsers; direct media links remain available. Modernizing playback is separate work.
-
-This is a legacy CMS prepared for local development, not a security-modernized production release. Authentication, comments, and old frontend dependencies need review before public hosting.
-
-## Upload to GitHub
-
-Create an empty GitHub repository, then run in this folder:
-
-```sh
-git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
-git push -u origin main
-```
-
-Only tracked files are uploaded. `config.ini` and logs are ignored. The sample content is tracked; review future content before committing it.
-
 ## Licensing
 
 No new license has been assigned to the original CMS or artwork. Choose your desired license before inviting reuse. Bundled third-party files retain their original notices and terms; see `THIRD_PARTY.md`.
