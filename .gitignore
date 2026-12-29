@@ -1,0 +1,11 @@
+/config.ini
+*.log
+*.pid
+.env
+.env.*
+!.env.example
+/vendor/
+/.idea/
+/.vscode/
+.DS_Store
+Thumbs.db

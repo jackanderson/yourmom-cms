@@ -1,0 +1,342 @@
+
+#custom-doc {
+	margin:auto;text-align:left; /* leave unchanged */
+	width:50.76em;/* non-IE */
+	*width:49.50em;/* IE */
+	min-width:660px;/* optional but recommended */
+    padding-left: 29px;
+}
+
+html,body {
+    color: #888;
+}
+html {
+background-color: #111;
+background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAYAAACp8Z5+AAAAGUlEQVQImWMQERH5z8DAgIwZsAsgqURVAQAbchBp4Ru/IAAAAABJRU5ErkJggg==);
+}
+body {
+
+    width: 100%;
+    min-width: 700px;
+    background: url(img/body.png) 50% 0 transparent no-repeat;
+
+
+}
+h1 {
+    display: inline-block;
+    clear: both;
+    background: url(img/h1-bg.png) no-repeat right;
+    padding: 5px;
+    padding-right: 55px;
+    padding-left: 15px;
+    line-height: 30px;
+    text-vertical-align: center;
+    text-transform:uppercase;   
+    font-weight: bold;
+    color: #fff;
+}
+h2  {
+   color: #777;
+}
+h2 #titletext{
+    color: #ab7447;
+    margin-right: 10px;
+}
+a {
+  color: #ccc;
+
+   text-decoration: none;
+}
+a:hover
+{
+   color: #ffffff;
+
+}
+
+
+#hd  {
+
+   height: 265px;
+
+
+}
+#bd {
+
+   width: 620px;
+   min-height: 750px;
+}
+#ft {
+    line-height: 20px;
+    vertical-align: middle;
+    font-size: 10px;
+    color: #fff;
+    text-align: center;
+}
+#ft a img
+{
+   position: relative;
+   top: 5px;
+
+}
+hr {
+    height: 1px;
+    border:none;
+    background: #333;
+    width: 635px;
+    margin: none;
+    margin-left: -7px;
+}
+
+#mainmenu
+{
+    background: #000 url(img/gradient-vert-30px-grey.png) 0px -10px repeat-x;
+    list-style-type: none;
+    height: 60px;
+    text-align: center;
+    width: 641px;
+    position: relative;
+    left: -10px;
+    border: 1px solid #111;
+    margin: auto;
+}
+#mainmenu li
+{
+   float: left;
+   height: 30px;
+}
+#mainmenu a
+{
+    background-image: url(img/divider-vert-30px-grey.png);
+    background-repeat: no-repeat;
+    background-position: right;
+    padding-right: 16px;
+    padding-left: 16px;
+    display: block;
+    line-height: 60px;
+    text-decoration: none;
+    text-transform:uppercase;
+    font-weight: bold;
+    font-size: 16px;
+   color: #ccc;
+    
+}
+#mainmenu a:hover
+{
+    background: #000 url(img/gradient-vert-30px-grey.png) 0px -20px repeat-x;
+    color: #aaa;
+}
+#mainmenu .last
+{
+   background: none;
+
+}
+#sectionContent
+{
+   width: 95%;
+   text-align: left;
+   background: #000;
+   border: 2px solid black;
+   margin: auto;   
+}
+#welcome {
+ background: #000 url(img/gradient-vert-30px-grey.png) 0px -10px repeat-x;
+ height: 250px;
+ padding: 10px;
+ margin: 10px;
+ color: #ab7447;
+ border: 1px solid black;
+ line-height: 40px;
+ font-size: 16px;
+ text-align: center;
+}
+#welcome img {
+   border: 1px solid black;
+   margin-right: 30px;
+
+}
+.sectionItem
+{
+    text-align: left;
+    margin: none;
+    min-height: 20px;
+    padding: 5px;
+    padding-right: 0px;
+    position: relative;
+    width: 100;
+
+}
+.sectionItem .metadata
+{
+   display: none;
+
+}
+.sectionItem.odd
+{
+     background: #000 url(img/gradient-vert-30px-grey.png) 0px -27px repeat-x;
+     border-bottom: 1px black solid;
+
+}
+.sectionItem.even
+{
+     background: #111 url(img/gradient-vert-30px-grey.png) 0px -20px repeat-x;
+     border-bottom: 1px black solid;
+}
+.sectionItem #sectionItemDescription
+{
+    color: #888;
+    padding: 10px;
+
+}
+
+.sectionItem span
+{
+   display: inline-block;
+}
+.sectionItem #commentLink {
+    padding-left: 5px;
+
+}
+.sectionItem #commentArea {
+    padding: 5px;
+}
+.sectionItem #commentTextarea
+{
+    width: 600px;
+    padding: 3px;
+    height: 20px;
+    overflow: hidden;    
+    resize: none;
+}
+.sectionItem #sectionItemImageThumbnail {
+    display: block;
+    border: 1px solid black;
+   
+
+}
+.sectionItem #sectionItemDirectLink
+{
+    margin-left: 2px;
+}
+.sectionItem #sectionItemEdit
+{
+    margin-left: 2px;
+}
+.sectionItem #sectionItemAudioPlayer
+{
+    position: absolute;
+    top: 5px;
+    left: 420px;
+}
+.sectionItem #sectionItemText {
+   padding: 10px;
+}
+.sectionItem #sectionItemText #more {
+
+   display: block;
+   padding-left: 20px;
+}
+#aComment
+{
+  background: #222;
+  padding: 10px;
+  border: 1px solid black;
+}
+#aComment span
+{
+   display: inline-block;
+   margin-left: 1em;
+}
+#aComment #username
+{
+   color: #aaa;
+}
+#aComment #text 
+{
+   color: #888;
+}
+#aComment #when
+{
+   display: block;
+   margin-left: 40px;
+}
+
+#adminbox {
+    bottom: 0;
+    left: 50%;
+    margin: 0 auto;
+    overflow: visible;
+    position: fixed;
+    width: 1px;
+}
+#adminbox  .slide-block {
+    bottom: 0;
+    height: 35px;
+    left: -530px;
+    position: relative;
+    top: 0;
+    width: 1060px;
+    z-index: 100000000;
+}
+#adminbox .head {
+
+    background: none repeat scroll 0 0 #DDDDDD;
+    border-left: 1px solid #444444;
+    border-right: 1px solid #444444;
+    border-top: 1px solid #444444;
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
+    color: #000000;
+    height: 35px;
+    width: 200px;
+    font-weight: bold;
+    text-decoration: underline;
+
+}
+#adminbox  .block {
+    border-left: 1px solid #444444;
+    border-right: 1px solid #444444;
+    border-top: 1px solid #444444;
+    border-top-right-radius: 4px;
+    overflow: hidden;
+    width: 100%;
+    height: 135px;
+}
+#adminbox  .block .c {
+
+    background: none repeat scroll 0 0 #DDDDDD;
+    overflow: hidden;
+    padding: 15px 0 24px 10px;
+    width: 1050px;
+    height: 100%;
+}
+#captchaUsernameDialog {
+  display:none;
+}
+#captchaUsernameDialog label {
+    display: inline-block;
+    width: 60px;
+}
+#captchaUsernameDialog img {
+
+}
+#authInfo  {
+   color: #555;
+   float: right;
+   margin-right: 17px;
+   height: 20px;
+   width: 400px;
+   text-align: right;
+   line-height: 20px;
+   vertical-align: 50%;
+  position: relative;
+  top: 7px;
+  
+}
+.spinner {
+    background: url(img/spinner.gif);
+    height: 16px;
+    width: 16px;
+    position: absolute;
+    z-index: 400;
+
+}
