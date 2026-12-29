@@ -1,6 +1,6 @@
 # Your Mom CMS
 
-A small, file-based PHP CMS by Jack Anderson, extracted from jackanderson.net. No database or Composer install is required.
+A small, file-based PHP CMS by Jack Anderson, extracted from jackanderson.net. Originally written 11 years ago, it worked with PHP 7.3 and was designed to be as simple as humanly possible. No database or Composer install is required.
 
 ## Run locally
 
