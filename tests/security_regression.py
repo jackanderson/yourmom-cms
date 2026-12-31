@@ -94,6 +94,7 @@ with tempfile.TemporaryDirectory(prefix='cms-security-') as temporary:
         check(browser.request('/auth', {'csrf':token,'challenge':second,'username':'Reader','captcha':'wrong'})[0]==403, 'wrong answer rejected independently')
         username = '<b>Reader</b>'
         fields = {'csrf':token,'username':username,'captcha':' '.join(answer.upper()),'challenge':first}
+        check(browser.request('/auth', dict(fields, username='Admin'))[0]==400, 'reserved name rejected separately')
         check(browser.request('/auth', fields)[0]==200, 'earlier tab accepts spaced uppercase answer after another challenge')
         check(browser.request('/auth', fields)[0]==403, 'CAPTCHA cannot be replayed')
         markup = '<b>plain comment text</b>'

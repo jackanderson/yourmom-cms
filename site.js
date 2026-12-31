@@ -17,7 +17,11 @@ async function request(url, fields) {
     options.body = new URLSearchParams({...fields, csrf: state.csrf});
   }
   const response = await fetch(url, options);
-  if (!response.ok) throw new Error(await response.text());
+  if (!response.ok) {
+    const error = new Error(await response.text());
+    error.status = response.status;
+    throw error;
+  }
   return response.json();
 }
 const authForm = document.querySelector('#authForm');
@@ -58,7 +62,15 @@ authForm.addEventListener('submit', async event => {
   try {
     const result = await request(`${state.base}/auth`, Object.fromEntries(new FormData(event.currentTarget)));
     authenticated = true; username = result.username; authInfo(); dialog.close();
-  } catch (error) { dialog.querySelector('.error').textContent = error.message; refreshCaptcha(); }
+  } catch (error) {
+    dialog.querySelector('.error').textContent = error.message;
+    if (error.status === 400) {
+      authForm.elements.username.focus();
+      submitAuth.disabled = false;
+    } else {
+      refreshCaptcha();
+    }
+  }
   finally { newCaptcha.disabled = false; }
 });
 async function loadComments(item) {

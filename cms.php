@@ -120,12 +120,12 @@ class cms {
     }
     private function authenticate(): never {
         requireMutation(); rateLimit('captcha-answer', 10, 300);
-        $error = $this->verifyCaptcha();
-        if ($error !== '') failRequest(403, $error);
         $name = $_POST['username'] ?? '';
         if (!is_string($name)) failRequest(400, 'Enter your name.');
         $name = trim($name);
-        if ($name === '' || strlen($name)>80 || strcasecmp($name, $this->config['site']['adminuser'] ?? 'Admin')===0) failRequest(400, 'Choose a different name (1–80 bytes).');
+        if ($name === '' || strlen($name)>80 || strcasecmp($name, $this->config['site']['adminuser'] ?? 'Admin')===0) failRequest(400, 'Choose a different name (1-80 bytes). The admin name is reserved.');
+        $error = $this->verifyCaptcha();
+        if ($error !== '') failRequest(403, $error);
         session_regenerate_id(true);
         $_SESSION['username'] = $name; $_SESSION['authenticated_until'] = time()+1800;
         jsonResponse(['username'=>$name]);
