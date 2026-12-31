@@ -340,3 +340,26 @@ hr {
     z-index: 400;
 
 }
+
+/* Local layout and controls: no external reset or JavaScript libraries. */
+* { box-sizing: border-box; }
+body { margin: 0; font: 13px/1.5 Arial, sans-serif; }
+h1, h2, p, ul { margin-top: 0; }
+#mainmenu { padding: 0; }
+#welcome img { float: left; margin-right: 12px; }
+#welcome::after { content: ''; display: block; clear: both; }
+#sectionContent { list-style: none; padding: 0; }
+.sectionItem { padding: 16px 8px; }
+button, input, textarea { font: inherit; }
+button { cursor: pointer; padding: 5px 10px; }
+textarea { display: block; width: 100%; min-height: 70px; }
+video { max-width: 100%; }
+.comments { margin-top: 16px; }
+.aComment { border-top: 1px solid #444; padding: 12px 0; }
+.aComment p { white-space: pre-wrap; overflow-wrap: anywhere; }
+.error { color: #ffb7a5; }
+dialog { color: #ddd; background: #222; border: 1px solid #777; max-width: 430px; }
+dialog::backdrop { background: #000a; }
+dialog label, dialog img { display: block; margin: 12px 0; }
+[hidden] { display: none !important; }
+#captchaUsernameDialog[open] { display: block; }
