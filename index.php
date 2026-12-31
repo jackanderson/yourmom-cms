@@ -25,8 +25,10 @@
     <h2>Comment authentication</h2>
     <p>Enter your name and the characters shown below.</p>
     <label>Name <input name="username" maxlength="80" required autocomplete="nickname"></label>
+    <input type="hidden" name="challenge">
+    <button type="button" id="newCaptcha">New image</button>
     <img id="captchaimg" alt="CAPTCHA challenge">
-    <label>Characters <input name="captcha" maxlength="6" required autocomplete="off"></label>
+    <label>Characters <input name="captcha" maxlength="16" required autocomplete="off" autocapitalize="none" spellcheck="false"></label>
     <p class="error" role="status"></p>
     <button type="submit">Continue</button><button type="button" id="cancelAuth">Cancel</button>
   </form>

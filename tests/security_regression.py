@@ -82,16 +82,20 @@ with tempfile.TemporaryDirectory(prefix='cms-security-') as temporary:
         s,h,b=browser.request('/thoughts/welcome.post?getComments=1')
         check(s==200 and h['Content-Type'].startswith('application/json') and 'ip' not in json.loads(b)[0], 'legacy comments preserved without IP disclosure')
 
-        check(browser.request('/captcha')[0]==200, 'CAPTCHA image generation')
-        check(browser.request('/auth', {'csrf':token,'username':'Reader','captcha':'wrong'})[0]==403, 'wrong CAPTCHA rejected')
-        browser.request('/captcha')
-        # Read only the disposable server-side fixture, to test valid verification without OCR.
-        session_id = browser.cookie.split('=',1)[1]
-        data = (private/'sessions'/('sess_'+session_id)).read_text()
-        answer = re.search(r'"answer";s:6:"([a-z0-9]+)"',data)[1]
+        def challenge(identifier):
+            status, headers, image = browser.request('/captcha?challenge='+identifier)
+            check(status == 200 and image.startswith(b'\x89PNG'), 'CAPTCHA image loads')
+            fixture = private/'sessions'/('sess_'+browser.cookie.split('=',1)[1])
+            return re.search(identifier + r'";a:2:\{s:6:"answer";s:6:"([a-z0-9]+)"',fixture.read_text())[1]
+
+        first, second = 'a'*32, 'b'*32
+        answer = challenge(first)
+        challenge(second)
+        check(browser.request('/auth', {'csrf':token,'challenge':second,'username':'Reader','captcha':'wrong'})[0]==403, 'wrong answer rejected independently')
         username = '<b>Reader</b>'
-        check(browser.request('/auth', {'csrf':token,'username':username,'captcha':answer})[0]==200, 'valid CAPTCHA authenticates visitor')
-        check(browser.request('/auth', {'csrf':token,'username':username,'captcha':answer})[0]==403, 'CAPTCHA cannot be replayed')
+        fields = {'csrf':token,'username':username,'captcha':' '.join(answer.upper()),'challenge':first}
+        check(browser.request('/auth', fields)[0]==200, 'earlier tab accepts spaced uppercase answer after another challenge')
+        check(browser.request('/auth', fields)[0]==403, 'CAPTCHA cannot be replayed')
         markup = '<b>plain comment text</b>'
         check(browser.request('/thoughts/welcome.post', {'csrf':token,'addComment[text]':markup,'addComment[author]':'Admin'})[0]==200, 'authenticated comment succeeds on PHP 8')
         s,h,b=browser.request('/thoughts/welcome.post?getComments=1')

@@ -86,17 +86,44 @@ class cms {
         rateLimit('captcha', 20, 60);
         $alphabet = '23456789abcdefghjkmnpqrstuvwxyz'; $answer = '';
         for ($i=0; $i<6; $i++) $answer .= $alphabet[random_int(0, strlen($alphabet)-1)];
-        $_SESSION['captcha'] = ['answer'=>$answer, 'expires'=>time()+300];
+        $id = $_GET['challenge'] ?? '';
+        if (!is_string($id) || !preg_match('/^[a-f0-9]{32}$/D', $id)) {
+            http_response_code(400);
+            exit('Reload the page to get a new challenge.');
+        }
+        // Allow several tabs without letting refreshes grow the session indefinitely.
+        $active = $_SESSION['challenges'] ?? [];
+        if (isset($active[$id])) {
+            http_response_code(409);
+            exit('Request a new image.');
+        }
+        $active = array_filter($active, fn($entry) => $entry['expires'] > time());
+        $active[$id] = ['answer' => $answer, 'expires' => time() + 300];
+        $_SESSION['challenges'] = array_slice($active, -8, null, true);
+        header('Cache-Control: no-store');
         $image = imagecreatetruecolor(160, 40);
         imagefill($image, 0, 0, imagecolorallocate($image, 235, 235, 235));
         imagestring($image, 5, 20, 12, implode(' ', str_split($answer)), imagecolorallocate($image, 20, 20, 20));
         header('Content-Type: image/png'); imagepng($image); imagedestroy($image); exit;
     }
+    private function verifyCaptcha(): string {
+        $id = $_POST['challenge'] ?? '';
+        if (!is_string($id)) return 'Refresh the image and try again.';
+        $challenge = $_SESSION['challenges'][$id] ?? null;
+        unset($_SESSION['challenges'][$id]);
+        if (!$challenge || $challenge['expires'] <= time()) return 'This image expired. Try the new image.';
+        $response = $_POST['captcha'] ?? '';
+        if (!is_string($response)) return 'Enter the characters shown.';
+        $response = strtolower(preg_replace('/\s+/', '', $response));
+        if (!hash_equals($challenge['answer'], $response)) return 'Those characters didn’t match. Try the new image.';
+        return '';
+    }
     private function authenticate(): never {
         requireMutation(); rateLimit('captcha-answer', 10, 300);
-        $challenge = $_SESSION['captcha'] ?? []; unset($_SESSION['captcha']);
-        $answer = $_POST['captcha'] ?? ''; $name = $_POST['username'] ?? '';
-        if (!is_string($answer) || !is_string($name) || ($challenge['expires'] ?? 0) < time() || !hash_equals($challenge['answer'] ?? '', strtolower(trim($answer)))) failRequest(403, 'Invalid or expired CAPTCHA.');
+        $error = $this->verifyCaptcha();
+        if ($error !== '') failRequest(403, $error);
+        $name = $_POST['username'] ?? '';
+        if (!is_string($name)) failRequest(400, 'Enter your name.');
         $name = trim($name);
         if ($name === '' || strlen($name)>80 || strcasecmp($name, $this->config['site']['adminuser'] ?? 'Admin')===0) failRequest(400, 'Choose a different name (1–80 bytes).');
         session_regenerate_id(true);

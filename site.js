@@ -20,7 +20,20 @@ async function request(url, fields) {
   if (!response.ok) throw new Error(await response.text());
   return response.json();
 }
-function refreshCaptcha() { document.querySelector('#captchaimg').src = `${state.base}/captcha?t=${Date.now()}`; }
+const authForm = document.querySelector('#authForm');
+const submitAuth = authForm.querySelector('[type=submit]');
+const newCaptcha = document.querySelector('#newCaptcha');
+function refreshCaptcha() {
+  const id = Array.from(crypto.getRandomValues(new Uint8Array(16)), byte => byte.toString(16).padStart(2, '0')).join('');
+  authForm.elements.challenge.value = id;
+  authForm.elements.captcha.value = '';
+  submitAuth.disabled = true;
+  const image = document.querySelector('#captchaimg');
+  image.onload = () => { submitAuth.disabled = false; };
+  image.onerror = () => { dialog.querySelector('.error').textContent = 'Image unavailable. Click New image to retry.'; };
+  image.src = state.base + '/captcha?challenge=' + id;
+}
+newCaptcha.addEventListener('click', refreshCaptcha);
 function showAuth() {
   dialog.querySelector('[name=username]').value = username;
   dialog.querySelector('[name=captcha]').value = '';
@@ -38,12 +51,15 @@ function authInfo() {
   }
 }
 document.querySelector('#cancelAuth').addEventListener('click', () => dialog.close());
-document.querySelector('#authForm').addEventListener('submit', async event => {
+authForm.addEventListener('submit', async event => {
   event.preventDefault();
+  if (submitAuth.disabled) return;
+  submitAuth.disabled = newCaptcha.disabled = true;
   try {
     const result = await request(`${state.base}/auth`, Object.fromEntries(new FormData(event.currentTarget)));
     authenticated = true; username = result.username; authInfo(); dialog.close();
   } catch (error) { dialog.querySelector('.error').textContent = error.message; refreshCaptcha(); }
+  finally { newCaptcha.disabled = false; }
 });
 async function loadComments(item) {
   const container = item.querySelector('.comments');
